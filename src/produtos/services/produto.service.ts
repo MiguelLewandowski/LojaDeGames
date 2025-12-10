@@ -15,6 +15,14 @@ export class ProdutoService {
         return await this.produtoRepository.find()
     }
 
+      async findAllByNome(nome: string): Promise<Produto[]> {
+        return await this.produtoRepository.find({
+            where:{
+                nome: ILike(`%${nome}%`)
+            }
+        })
+    }
+
     async findById(id: number): Promise<Produto> {
 
         let postagem = await this.produtoRepository.findOne({
@@ -24,7 +32,7 @@ export class ProdutoService {
         });
 
         if (!postagem)
-            throw new HttpException('Postagem não encontrada!', HttpStatus.NOT_FOUND);
+            throw new HttpException('Produto não encontrada!', HttpStatus.NOT_FOUND);
 
         return postagem;
     }

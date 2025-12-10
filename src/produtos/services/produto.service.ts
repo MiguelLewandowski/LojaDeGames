@@ -15,9 +15,9 @@ export class ProdutoService {
         return await this.produtoRepository.find()
     }
 
-      async findAllByNome(nome: string): Promise<Produto[]> {
+    async findAllByNome(nome: string): Promise<Produto[]> {
         return await this.produtoRepository.find({
-            where:{
+            where: {
                 nome: ILike(`%${nome}%`)
             }
         })
@@ -43,14 +43,14 @@ export class ProdutoService {
     }
 
     async update(postagem: Produto): Promise<Produto> {
-        
+
         await this.findById(postagem.id);
-        
+
         return await this.produtoRepository.save(postagem);
     }
 
     async delete(id: number): Promise<DeleteResult> {
-        
+
         await this.findById(id);
 
         return await this.produtoRepository.delete(id);

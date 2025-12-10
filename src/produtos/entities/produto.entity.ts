@@ -1,5 +1,6 @@
 import { IsNotEmpty } from "class-validator"
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm"
+import { Categoria } from "../../categorias/entities/categoria.entity"
 
 @Entity({name: "tb_produtos"})
 export class Produto {
@@ -17,4 +18,9 @@ export class Produto {
 
     @UpdateDateColumn()
     data: Date
+
+    @ManyToOne(() => Categoria, (categoria) => categoria.produto, {
+        onDelete: "CASCADE"
+    })
+    categoria: Categoria
 }

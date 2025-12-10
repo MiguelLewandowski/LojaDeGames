@@ -19,6 +19,9 @@ export class ProdutoService {
         return await this.produtoRepository.find({
             where: {
                 nome: ILike(`%${nome}%`)
+            },
+            relations: {
+                categoria: true
             }
         })
     }
@@ -29,6 +32,9 @@ export class ProdutoService {
             where: {
                 id
             },
+            relations: {
+                categoria: true
+            }
         });
 
         if (!postagem)
@@ -36,7 +42,6 @@ export class ProdutoService {
 
         return postagem;
     }
-
 
     async create(postagem: Produto): Promise<Produto> {
         return await this.produtoRepository.save(postagem);

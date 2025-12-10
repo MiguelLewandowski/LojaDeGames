@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule} from '@nestjs/typeorm';
 import { Produto } from './produtos/entities/produto.entity';
-import { ProdutoModule } from './produtos/produtos.module';
+import { ProdutoModule } from './produtos/produto.module';
+import { Categoria } from './categorias/entities/categoria.entity';
+import { CategoriaModule } from './categorias/categorias.module';
 
 
 @Module({
@@ -13,11 +15,12 @@ import { ProdutoModule } from './produtos/produtos.module';
       username: 'root',
       password: 'root',
       database: 'db_crm',
-      entities: [Produto],
+      entities: [Produto, Categoria],
       synchronize: true,
       logging: true,
     }),
-    ProdutoModule
+    ProdutoModule,
+    CategoriaModule
   ],
   controllers: [],
   providers: [],
